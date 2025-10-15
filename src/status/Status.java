@@ -7,6 +7,11 @@ package status;
 
 import java.util.Scanner;
 
+/**
+ * MidTerm Exam - Modified using Enum
+ * Author : Hala Issa Ayoub
+ */
+
 /** This class takes String input from user 
  * and calls method statusDetail to print the 
  * status of User-Rejected,Pending,Processing and Approved.
@@ -16,7 +21,14 @@ import java.util.Scanner;
  * then print the status details. 
  * @author srinivsi 
  */
+
+
 public class Status {
+    
+    enum UserStatus{
+        REJECTED, PENDING, PROCESSING, APPROVED
+        
+    }
 
     /**
      * @param args the command line arguments
@@ -24,10 +36,13 @@ public class Status {
     public static void main(String[] args)
     {
     Scanner in =new Scanner(System.in);
-    System.out.println("Enter the user status code (zero,one,two,three) in string");
-    String code = in.next();
-    StausUser t= new StausUser();
-    t.statusDetail(code); 
+    System.out.println("Enter the user status (REJECTED, PENDING, PROCESSING, APPROVED)");
+    String code = in.next().toUpperCase();
+    
+    UserStatus status = UserStatus.valueOf(code);
+    StatusUser t= new StatusUser ();
+    t.statusDetail(status);
+            
     }
     
 }
